@@ -179,22 +179,22 @@ public class Joueur {
             switch (s) {
                 case 1 -> {
                     medRouge = true;
-                    System.out.print(pseudo + " à gagner une médaille rouge !\n");
+                    System.out.print(pseudo + " a gagné une médaille rouge !\n");
                 }
 
                 case 2 -> {
                     medVerte = true;
-                    System.out.print(pseudo + " à gagner une médaille verte !\n");
+                    System.out.print(pseudo + " a gagné une médaille verte !\n");
                 }
 
                 case 3 -> {
                     medJaune = true;
-                    System.out.print(pseudo + " à gagner une médaille jaune !\n");
+                    System.out.print(pseudo + " a gagné une médaille jaune !\n");
                 }
 
                 case 4 -> {
                     medBleue = true;
-                    System.out.print(pseudo + " à gagner une médaille bleue !\n");
+                    System.out.print(pseudo + " a gagné une médaille bleue !\n");
                 }
 
             }
@@ -259,6 +259,26 @@ public class Joueur {
             adv.videGrille();
         }
 
+    }
+
+    public void afficherMedailles() {              //affiche les médailles déjà gagnées par le joueur
+        System.out.print("Médailles de " + pseudo + " : ");
+        if (medRouge) {
+            System.out.print("Rouge ");
+        }
+        if (medVerte) {
+            System.out.print("Verte ");
+        }
+        if (medJaune) {
+            System.out.print("Jaune ");
+        }
+        if (medBleue) {
+            System.out.print("Bleue ");
+        }
+        if (!medRouge && !medVerte && !medJaune && !medBleue) {
+            System.out.print("aucune");
+        }
+        System.out.println();
     }
 
     public int verifTermine() {                 //Verification d'un potentiel gagnant ou perdant 

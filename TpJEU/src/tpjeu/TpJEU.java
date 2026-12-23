@@ -59,6 +59,9 @@ public class TpJEU {
                         
                     }
 
+                    joueur1.afficherMedailles();
+                    ordi.afficherMedailles();
+
                     int a = joueur1.verifTermine();
                     int b = ordi.verifTermine();
 
@@ -99,6 +102,9 @@ public class TpJEU {
                         joueur2.tourJeu(joueur1);
                         joueur1.tourJeu(joueur2);
                     }
+                    joueur1.afficherMedailles();
+                    joueur2.afficherMedailles();
+
                     int a = joueur1.verifTermine();
                     int b = joueur2.verifTermine();
 
