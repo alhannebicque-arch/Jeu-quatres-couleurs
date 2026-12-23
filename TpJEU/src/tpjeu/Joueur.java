@@ -26,6 +26,7 @@ public class Joueur {
     private final String VERT = "\u001B[32m";
     private final String JAUNE = "\u001B[33m";
     private final String BLEU = "\u001B[34m";
+    private final String FIN_COULEUR = "\u001B[0m";     //remet la couleur normale du texte
     private boolean ValCase;
 
     public Joueur(String pseudo) {     //Constructeur des Joueurs 
@@ -46,12 +47,27 @@ public class Joueur {
         System.out.println("Grille de " + pseudo + "\n");
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
-                System.out.print(grille[j][i] + " ");
+                System.out.print(couleurPion(grille[j][i]) + grille[j][i] + FIN_COULEUR + " ");
             }
             System.out.println();
         }
         System.out.println();
 
+    }
+
+    private String couleurPion(int pion) {              //donne la couleur d'affichage d'un pion
+        switch (pion) {
+            case 1:
+                return ROUGE;
+            case 2:
+                return VERT;
+            case 3:
+                return JAUNE;
+            case 4:
+                return BLEU;
+            default:
+                return "";
+        }
     }
 
     public int choixCouleur(int[] tabCoul) {        //le joueur choisi le pion et la couleur à garder 
