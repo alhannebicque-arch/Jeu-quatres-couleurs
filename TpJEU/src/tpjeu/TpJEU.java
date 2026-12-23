@@ -18,13 +18,21 @@ public class TpJEU {
     public static int menu() {
         //choix d'une opération par le joueur dans le menu 
         Scanner sc;
-        int a;
+        int a = 0;
         sc = new Scanner(System.in);
         System.out.println("Que voulez vous faire ?");
         System.out.println("1 : Jouer seul ");
         System.out.println("2 : Jouer à deux");
         System.out.println("3 : Quitter");
-        a = sc.nextInt();
+        while (a < 1 || a > 3) {
+            if (sc.hasNextInt()) {
+                a = sc.nextInt();
+            }
+            sc.nextLine();
+            if (a < 1 || a > 3) {
+                System.out.println("Erreur, il faut taper 1, 2 ou 3");
+            }
+        }
         return a;
     }
 

@@ -120,16 +120,25 @@ public class Joueur {
         return (choixCoul);
     }
 
+    private int lireEntier() {              //redemande tant que le joueur n'a pas tapé un nombre
+        while (!sc.hasNextInt()) {
+            sc.nextLine();
+            System.out.println("Erreur, il faut taper un nombre");
+        }
+        int nombre = sc.nextInt();
+        sc.nextLine();
+        return nombre;
+    }
+
     public int[] placeCouleur(int choixCoul) {              //le joueur place la couleur choisi dans sa grille 
         int ligne = 1;
         int colonne = 1;
         System.out.println(pseudo + ", quelle case veux-tu choisir ?\n");
         while (true) {
             System.out.println("Quelle ligne : ");
-            ligne = sc.nextInt();
+            ligne = lireEntier();
             System.out.println("Et quelle colonne : ");
-            colonne = sc.nextInt();
-            sc.nextLine();
+            colonne = lireEntier();
             if ((ligne > 0 && ligne < 5) && (colonne > 0 && colonne < 5) && (grille[colonne - 1][ligne - 1] == 0)) {
                 colonne = colonne - 1;
                 ligne = ligne - 1;
