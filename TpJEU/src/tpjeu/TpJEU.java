@@ -96,11 +96,17 @@ public class TpJEU {
                     TOUR = TOUR + 1;
                     if (TOUR % 2 == 0) {
                         joueur1.tourJeu(joueur2);
-                        joueur2.tourJeu(joueur1);
+                        //le 2e joueur ne joue que si la partie n'est pas déjà finie
+                        if (joueur1.verifTermine() == 0 && joueur2.verifTermine() == 0) {
+                            joueur2.tourJeu(joueur1);
+                        }
 
                     } else {
                         joueur2.tourJeu(joueur1);
-                        joueur1.tourJeu(joueur2);
+                        //le 2e joueur ne joue que si la partie n'est pas déjà finie
+                        if (joueur1.verifTermine() == 0 && joueur2.verifTermine() == 0) {
+                            joueur1.tourJeu(joueur2);
+                        }
                     }
                     joueur1.afficherMedailles();
                     joueur2.afficherMedailles();
